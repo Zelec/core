@@ -17,6 +17,7 @@
     config = lib.mkIf cfg.enable {
       environment.systemPackages = with pkgs; [
         pkgs.unstable.r2modman
+        pkgs.unstable.gale
         lutris
       ];
       programs = {
