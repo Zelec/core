@@ -109,21 +109,6 @@
           };
           security = {
             tpm2.enable = true;
-            security = {
-              sudo = {
-                extraRules = [
-                  {
-                    groups = ["wheel"];
-                    commands = [
-                      {
-                        command = "ALL";
-                        options = ["NOPASSWD"];
-                      }
-                    ];
-                  }
-                ];
-              };
-            };
           };
           services = {
             beszel-agent = {
@@ -269,6 +254,21 @@
             virtualisation.podman = {
               nvidia.enable = lib.mkForce false;
               storageDriver = lib.mkForce "overlay";
+            };
+          };
+          security = {
+            sudo = {
+              extraRules = [
+                {
+                  groups = ["wheel"];
+                  commands = [
+                    {
+                      command = "ALL";
+                      options = ["NOPASSWD"];
+                    }
+                  ];
+                }
+              ];
             };
           };
         };
