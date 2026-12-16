@@ -79,7 +79,8 @@
             bluetooth.enable = true;
             nvidia = {
               enable = isX86;
-              enablePatch = isX86;
+              # Nvidia Patch not updated to support 620.73.04 yet
+              enablePatch = false;
             };
           };
           networking = {
@@ -144,12 +145,24 @@
             flatpak.enable = true;
             forgejo-runner = {
               enable = true;
-              enableGenericHostLabels = true;
-              enableGenericLabels = true;
-              enablePerSystemBuildLabels = true;
-              enablePrivilegedLabels = true;
-              enableSpesificHostLabels = true;
-              forgejoRunnerTokenPath = toString pkgs.emptyFile;
+              instances = {
+                base = {
+                  enable = true;
+                  uuid = "00000000-0000-0000-0000-000000000000";
+                  tokenPath = "/run/secrets/forgejo-runner-tokens/base";
+                  labels = {
+                    enableGeneric = true;
+                    enableGenericHost = true;
+                    enableSpesificHost = true;
+                    enablePerSystemBuild = true;
+                  };
+                };
+                privileged = {
+                  enable = true;
+                  uuid = "00000000-0000-0000-0000-000000000000";
+                  tokenPath = "/run/secrets/forgejo-runner-tokens/privileged";
+                };
+              };
               runnerImageRoot = "docker.tgdev.net/public/mirror/catthehacker/ubuntu";
               url = "http://127.0.0.1";
             };

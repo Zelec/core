@@ -34,7 +34,7 @@
           gocryptfs
           gparted-full
           krita
-          libreoffice-qt-fresh
+          libreoffice-qt
           moonlight-qt
           papirus-icon-theme
           pavucontrol

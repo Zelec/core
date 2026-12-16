@@ -8,9 +8,48 @@
   ];
   perSystem = {
     config,
+    lib,
     pkgs,
     ...
-  }: {
+  }: let
+    lockFile = self + "/flake.lock";
+    lockData =
+      if builtins.pathExists lockFile
+      then builtins.fromJSON (builtins.readFile lockFile)
+      else null;
+    getInputRef = name:
+      if lockData != null && lockData.nodes ? ${name}
+      then lockData.nodes.${name}.original.ref or name
+      else name;
+    inputEchoCommands = let
+      mkEcho = entry: let
+        src = inputs.${entry.name};
+        labelText =
+          if entry ? label && entry.label != null
+          then entry.label
+          else getInputRef entry.name;
+        rev =
+          if src ? rev
+          then src.shortRev
+          else "dirty";
+        dateCmd = "$(${pkgs.coreutils}/bin/date -d @${toString src.lastModified} '+%Y-%m-%d %H:%M:%S %Z')";
+        rawLine = "(${rev} | ${dateCmd}) ${labelText}";
+        escapedForDoubleQuotes = lib.replaceStrings ["\""] ["\\\""] rawLine;
+      in "echo \"${escapedForDoubleQuotes}\"";
+    in
+      lib.concatStringsSep "\n" (map mkEcho [
+        {name = "nixpkgs";}
+        {name = "nixpkgs-unstable";}
+        {
+          name = "home-manager";
+          label = "home-manager";
+        }
+        {
+          name = "stylix";
+          label = "stylix";
+        }
+      ]);
+  in {
     pre-commit.settings = {
       src = ./.;
       hooks = {
@@ -44,19 +83,15 @@
         omnix
         statix
       ];
-      shellHook = let
-        nixpkgRev =
-          if inputs.nixpkgs ? rev
-          then builtins.substring 0 7 inputs.nixpkgs.rev
-          else "dirty";
-      in ''
+      shellHook = ''
         ${config.pre-commit.installationScript}
         echo "Zelec-Core devshell loaded"
-        echo "NixPkgs revision date: $(date -d @${toString inputs.nixpkgs.lastModified} '+%Y-%m-%d %H:%M:%S %Z')"
-        echo "NixPkgs commit sha: ${nixpkgRev}"
-        echo "Using Go binary from: $(which go)"
-        echo "Using Nix helper (nh): $(which nh)"
-        echo "Using Nix version diff (nvd): $(which nvd)"
+        echo "--------------------------"
+        ${inputEchoCommands}
+        echo "--------------------------"
+        echo "Go binary path: $(${pkgs.which}/bin/which go)"
+        echo "Nix helper (nh): $(${pkgs.which}/bin/which nh)"
+        echo "Nix version diff (nvd): $(${pkgs.which}/bin/which nvd)"
       '';
     };
   };

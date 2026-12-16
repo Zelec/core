@@ -18,10 +18,14 @@ validate:
   nix flake check --option abort-on-warn false
 
 # Runs base config in VM
-test:
+test flags="":
   rm -f "/home/zelec/Temp/zelec-core-nixos-vmdisk.qcow2"
-  nixos-rebuild --flake ./#Test-kde-x86_64-linux build-vm
+  nixos-rebuild --flake ./#Test-kde-x86_64-linux build-vm {{flags}}
   ./result/bin/run-nixos-vm
+
+# Runs Drybuild to evaluate
+test-dry-build flags="": 
+  nixos-rebuild --flake ./#Test-kde-x86_64-linux dry-build {{flags}}
 
 # Update flake inputs to their latest revisions
 update:

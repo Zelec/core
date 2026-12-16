@@ -104,10 +104,15 @@
       (
         lib.mkIf cfg.enable
         {
+          # Yes I know, I really should not do this
+          # I probably need some time yet to get fully off the docker way of working & thinking
+          users.groups.podman = {};
+          systemd.sockets.podman.socketConfig = {
+            SocketGroup = "podman";
+            SocketMode = "0660";
+          };
           users.users.${config.zelec-core.base.user.name}.extraGroups = ["podman"];
           environment.sessionVariables = {
-            # Yes I know, I really should not do this
-            # I probably need some time yet to get fully off the docker way of working & thinking
             CONTAINER_HOST = "unix:///run/podman/podman.sock";
             # Gets rid of the compose redirection warning when ran
             PODMAN_COMPOSE_WARNING_LOGS = "false";

@@ -6,21 +6,22 @@
       zot = let
         # Zot ui
         zuiSrc = pkgs.fetchurl {
-          # https://github.com/project-zot/zui/releases/tag/commit-8e8457d
-          url = "https://github.com/project-zot/zui/releases/download/commit-8e8457d/zui.tgz";
-          hash = "sha256-UiGk+ndJ+xrJJchAsuaIZbXhWWf9ycWPCntlQzyYoNw=";
+          # https://github.com/project-zot/zui/releases/tag/commit-4496ae6
+          url = "https://github.com/project-zot/zui/releases/download/commit-4496ae6/zui.tgz";
+          hash = "sha256-iyPtU4h93YrJM4KGHanRQu/W/A2GRkjNEbzTcDXKWZs=";
         };
       in
+        # https://github.com/project-zot/zot/
         pkgs.buildGoModule rec {
           pname = "zot";
-          version = "2.1.21";
+          version = "2.1.24";
           src = pkgs.fetchFromGitHub {
             owner = "project-zot";
             repo = "zot";
             rev = "v${version}";
-            sha256 = "sha256-u9fO1akusG6lfEf++XyqDuZAzkuGRu1p4ggiZrMEwLM=";
+            sha256 = "sha256-ivl8E4Z4seoqoitvz1J2BIrH2blwfgnyQKxRxJPr+l4=";
           };
-          vendorHash = "sha256-yKJWGv5G1V1WuNY0OLsx7Hvn+fttWwVGytiPTiBXlio=";
+          vendorHash = "sha256-8Sk7DCsepmrNdgKfBGn+SArq+yLgAEWZzWALZZ5EnnQ=";
           doCheck = true;
           env = {
             CGO_ENABLED = "0";

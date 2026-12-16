@@ -15,7 +15,7 @@
       enable = lib.mkEnableOption "Enables firefox";
       package = lib.mkOption {
         type = lib.types.package;
-        default = pkgs.wrapFirefox (pkgs.firefox-unwrapped.override {pipewireSupport = true;}) {};
+        default = pkgs.firefox;
         example = pkgs.firefox;
       };
       managedProfileName = lib.mkOption {
