@@ -88,7 +88,11 @@
             "x-scheme-handler/unknown" = "firefox.desktop";
           };
         };
-        stylix.targets.firefox.profileNames = [cfg.managedProfileName];
+        stylix.targets.firefox = {
+          colorTheme.enable = true;
+          colors.enable = true;
+          profileNames = [cfg.managedProfileName];
+        };
         programs.firefox = {
           enable = true;
           inherit (cfg) package;
@@ -119,11 +123,11 @@
                 private_browsing = true;
               };
               # Bitwarden
-              "{446900e4-71c2-419f-a6a7-df9c091e268b}" = {
+              "{446900e4-71c2-419f-a6a7-df9c091e268b}".settings = {
                 private_browsing = true;
               };
               # Indie Wiki Buddy
-              "{cb31ec5d-c49a-4e5a-b240-16c767444f62}" = {
+              "{cb31ec5d-c49a-4e5a-b240-16c767444f62}".settings = {
                 private_browsing = true;
               };
             };
@@ -177,7 +181,7 @@
               # Forces titlebar to be normal on KDE so the minimize, maximize, and close buttons exist
               "browser.tabs.inTitlebar" = 0;
               # Basically defaults, however this removes the import bookmarks button from bookmarks bar
-              "browser.uiCustomization.state" = "{\"placements\":{\"widget-overflow-fixed-list\":[],\"unified-extensions-area\":[\"plasma-browser-integration_kde_org-browser-action\"],\"nav-bar\":[\"back-button\",\"forward-button\",\"stop-reload-button\",\"customizableui-special-spring1\",\"vertical-spacer\",\"urlbar-container\",\"customizableui-special-spring2\",\"save-to-pocket-button\",\"downloads-button\",\"fxa-toolbar-menu-button\",\"unified-extensions-button\",\"_446900e4-71c2-419f-a6a7-df9c091e268b_-browser-action\",\"ublock0_raymondhill_net-browser-action\",\"addon_darkreader_org-browser-action\",\"_7a7a4a92-a2a0-41d1-9fd7-1e92480d612d_-browser-action\"],\"toolbar-menubar\":[\"menubar-items\"],\"TabsToolbar\":[\"firefox-view-button\",\"tabbrowser-tabs\",\"new-tab-button\",\"alltabs-button\"],\"vertical-tabs\":[],\"PersonalToolbar\":[\"personal-bookmarks\"]},\"seen\":[\"save-to-pocket-button\",\"developer-button\",\"_7a7a4a92-a2a0-41d1-9fd7-1e92480d612d_-browser-action\",\"addon_darkreader_org-browser-action\",\"_446900e4-71c2-419f-a6a7-df9c091e268b_-browser-action\",\"ublock0_raymondhill_net-browser-action\",\"plasma-browser-integration_kde_org-browser-action\",\"screenshot-button\"],\"dirtyAreaCache\":[\"nav-bar\",\"vertical-tabs\",\"PersonalToolbar\",\"toolbar-menubar\",\"TabsToolbar\",\"unified-extensions-area\"],\"currentVersion\":22,\"newElementCount\":4}";
+              "browser.uiCustomization.state" = "{\"placements\":{\"widget-overflow-fixed-list\":[],\"unified-extensions-area\":[\"plasma-browser-integration_kde_org-browser-action\",\"firefox_tampermonkey_net-browser-action\",\"_cb31ec5d-c49a-4e5a-b240-16c767444f62_-browser-action\"],\"nav-bar\":[\"back-button\",\"forward-button\",\"stop-reload-button\",\"customizableui-special-spring1\",\"vertical-spacer\",\"urlbar-container\",\"customizableui-special-spring2\",\"downloads-button\",\"fxa-toolbar-menu-button\",\"unified-extensions-button\",\"_446900e4-71c2-419f-a6a7-df9c091e268b_-browser-action\",\"ublock0_raymondhill_net-browser-action\",\"addon_darkreader_org-browser-action\",\"_7a7a4a92-a2a0-41d1-9fd7-1e92480d612d_-browser-action\",\"reset-pbm-toolbar-button\"],\"toolbar-menubar\":[\"menubar-items\"],\"TabsToolbar\":[\"tabbrowser-tabs\",\"new-tab-button\",\"customizableui-special-spring5\",\"alltabs-button\"],\"vertical-tabs\":[],\"PersonalToolbar\":[\"personal-bookmarks\"]},\"seen\":[\"save-to-pocket-button\",\"developer-button\",\"_7a7a4a92-a2a0-41d1-9fd7-1e92480d612d_-browser-action\",\"addon_darkreader_org-browser-action\",\"_446900e4-71c2-419f-a6a7-df9c091e268b_-browser-action\",\"ublock0_raymondhill_net-browser-action\",\"plasma-browser-integration_kde_org-browser-action\",\"screenshot-button\",\"reset-pbm-toolbar-button\",\"firefox_tampermonkey_net-browser-action\",\"_cb31ec5d-c49a-4e5a-b240-16c767444f62_-browser-action\"],\"dirtyAreaCache\":[\"nav-bar\",\"vertical-tabs\",\"PersonalToolbar\",\"toolbar-menubar\",\"TabsToolbar\",\"unified-extensions-area\"],\"currentVersion\":28,\"newElementCount\":5}";
               # Custom sync server, not in use anymore due to this Nix config
               "identity.sync.tokenserver.uri" = "https://firefox-sync.timeguard.ca/token/1.0/sync/1.5";
               # If for some reason DNS over HTTPS/TLS is enabled, don't use it for these domain names

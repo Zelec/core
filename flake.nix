@@ -34,6 +34,7 @@
     nix-vscode-extensions.inputs.nixpkgs.follows = "nixpkgs";
     # Nix User Repo, Used by Firefox managed addons
     nur.url = "github:nix-community/NUR";
+    nur.inputs.nixpkgs.follows = "nixpkgs";
     # NVIDIA Patch to auto patch NVENC and FBC
     nvidia-patch.url = "github:icewind1991/nvidia-patch-nixos";
     # Plasma Manager for managing KDE 6 settings
