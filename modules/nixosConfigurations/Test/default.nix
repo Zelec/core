@@ -187,7 +187,61 @@
               enable = true;
               enableCUDA = isX86;
             };
-            syncthing.enable = true;
+            syncthing = let
+              testSyncthingCreds =
+                pkgs.runCommand "syncthing-test-creds" {
+                  nativeBuildInputs = [pkgs.syncthing];
+                } ''
+                  mkdir -p $out/home
+                  syncthing generate --home=$out/home
+                  cp $out/home/cert.pem $out/cert.pem
+                  cp $out/home/key.pem $out/key.pem
+                '';
+            in {
+              enable = true;
+              guiPasswordFile = "${pkgs.writeText "syncthing-gui-pass" ''
+                Pass2345
+              ''}";
+              cert = "${testSyncthingCreds}/cert.pem";
+              key = "${testSyncthingCreds}/key.pem";
+              devices = {
+                Alpha = {
+                  id = "AAAAAAA-AAAAAAA-AAAAAAA-AAAAAAA-AAAAAAA-AAAAAAA-AAAAAAA-AAAAAAA";
+                };
+                Bravo = {
+                  id = "BBBBBBB-BBBBBBB-BBBBBBB-BBBBBBB-BBBBBBB-BBBBBBB-BBBBBBB-BBBBBBB";
+                };
+                Charlie = {
+                  id = "CCCCCCC-CCCCCCC-CCCCCCC-CCCCCCC-CCCCCCC-CCCCCCC-CCCCCCC-CCCCCCC";
+                };
+              };
+              folders = {
+                Folder-1 = {
+                  id = "11111-11111";
+                  devices = [
+                    "Alpha"
+                    "Bravo"
+                    "Charlie"
+                  ];
+                };
+                Folder-2 = {
+                  id = "22222-22222";
+                  devices = [
+                    "Alpha"
+                    "Bravo"
+                    "Charlie"
+                  ];
+                };
+                Folder-3 = {
+                  id = "33333-33333";
+                  devices = [
+                    "Alpha"
+                    "Bravo"
+                    "Charlie"
+                  ];
+                };
+              };
+            };
             tailscale.enable = true;
             thinkfan.enable = true;
             tlp.enable = true;
@@ -242,8 +296,8 @@
               autoUpdate = {
                 enable = true;
                 # WIP
-                notificationENVFile = "${pkgs.runCommand "podman-notification-env" {} ''
-                  echo "SHOUTARR_URL=discord://faketoken@fakeid" > $out
+                notificationENVFile = "${pkgs.writeText "podman-notification-env" ''
+                  SHOUTARR_URL=discord://faketoken@fakeid
                 ''}";
               };
             };
