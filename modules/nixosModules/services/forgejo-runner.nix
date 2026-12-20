@@ -126,15 +126,9 @@
         };
         users.groups.forgejo-runner = {};
         systemd = {
-          tmpfiles.settings = {
-            "10-zelec-core-volumes" = {
-              "/runners-workspace".v = {
-                mode = "0755";
-                user = "forgejo-runner";
-                group = "forgejo-runner";
-              };
-            };
-          };
+          tmpfiles.rules = [
+            "v /runners-workspace 0755 forgejo-runner forgejo-runner -"
+          ];
         };
       }
       (lib.mkIf cfg.instances.base.enable {
@@ -146,15 +140,9 @@
               DynamicUser = lib.mkForce false; # fix
             };
           };
-          tmpfiles.settings = {
-            "20-zelec-core-volume-folders" = {
-              "/runners-workspace/base".d = {
-                mode = "0755";
-                user = "forgejo-runner";
-                group = "forgejo-runner";
-              };
-            };
-          };
+          tmpfiles.rules = [
+            "d /runners-workspace/base 0755 forgejo-runner forgejo-runner -"
+          ];
         };
         services.forgejo-runner = {
           package = pkgs.forgejo-runner;
@@ -225,15 +213,9 @@
               DynamicUser = lib.mkForce false; # fix
             };
           };
-          tmpfiles.settings = {
-            "20-zelec-core-volume-folders" = {
-              "/runners-workspace/privileged".d = {
-                mode = "0755";
-                user = "forgejo-runner";
-                group = "forgejo-runner";
-              };
-            };
-          };
+          tmpfiles.rules = [
+            "d /runners-workspace/base 0755 forgejo-runner forgejo-runner -"
+          ];
         };
         services.forgejo-runner.instances = {
           privileged = {

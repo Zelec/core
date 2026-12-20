@@ -12,15 +12,19 @@
     pkgs,
     ...
   }: let
+    # Pulls lockfile data as json
     lockFile = self + "/flake.lock";
     lockData =
       if builtins.pathExists lockFile
       then builtins.fromJSON (builtins.readFile lockFile)
       else null;
+    # Pulls reference branch right from lock file if it can
     getInputRef = name:
       if lockData != null && lockData.nodes ? ${name}
       then lockData.nodes.${name}.original.ref or name
       else name;
+    # assembles a line that looks like the following
+    # (shortsha | date of commit normalized to timezone) branch/label
     inputEchoCommands = let
       mkEcho = entry: let
         src = inputs.${entry.name};
