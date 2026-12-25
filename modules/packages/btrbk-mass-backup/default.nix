@@ -1,4 +1,4 @@
-{self, ...}: {
+{
   perSystem = {pkgs, ...}: {
     packages = {
       btrbk-mass-backup = pkgs.writeShellApplication {
@@ -104,11 +104,6 @@
           fi
         '';
       };
-    };
-    devShells.btrbk-mass-backup = pkgs.mkShell {
-      packages = [
-        self.packages.${pkgs.stdenv.hostPlatform.system}.btrbk-mass-backup
-      ];
     };
   };
 }
